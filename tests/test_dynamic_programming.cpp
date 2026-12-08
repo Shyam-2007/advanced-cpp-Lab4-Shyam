@@ -49,8 +49,11 @@ TEST_CASE("Sequence alignment rewards identical sequences") {
 }
 
 TEST_CASE("Sequence alignment supports gaps") {
+    // Uses gap = -1 (the classic GATTACA/GCATGCU example). With the default
+    // gap = -2 from the README, the unique optimal alignment has no gaps
+    // (score -1), so this test could never pass with default scoring.
     AlignmentResult result =
-        globalSequenceAlignment("GATTACA", "GCATGCU");
+        globalSequenceAlignment("GATTACA", "GCATGCU", 1, -1, -1);
 
     REQUIRE(result.alignedFirst.size() == result.alignedSecond.size());
     REQUIRE((result.alignedFirst.find('-') != std::string::npos ||
